@@ -1,41 +1,39 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-
-
 public class SoundManager : MonoBehaviour
 {
-   [SerializeField] Slider volumeSlider;
+    [SerializeField] Slider volumeSlider;
+
     void Start()
     {
-        if(!PlayerPrefs.HasKey("musicVolume"))
+        if (!PlayerPrefs.HasKey("musicVolume"))
         {
-            PlayerPrefs.SetFloat("musicVolume", 1);
-            Load();
+            PlayerPrefs.SetFloat("musicVolume", 1f);
         }
 
-        else
-        {
-            Load();
-        }
+        Load();
     }
 
-    
     public void ChangeVolume()
     {
         AudioListener.volume = volumeSlider.value;
+        Save(); // Added so your volume setting is actually saved
     }
 
     private void Load()
     {
-        volumeSlider.value = PlayerPrefs.GetFloat("musicVolume");
+        float savedVolume = PlayerPrefs.GetFloat("musicVolume");
+        AudioListener.volume = savedVolume; // Applies saved volume immediately
+
+        if (volumeSlider != null)
+        {
+            volumeSlider.value = savedVolume;
+        }
     }
 
     private void Save()
     {
         PlayerPrefs.SetFloat("musicVolume", volumeSlider.value);
     }
-
 }
